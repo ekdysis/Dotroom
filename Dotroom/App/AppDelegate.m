@@ -6,24 +6,15 @@
 //
 
 #import "AppDelegate.h"
+#import "DotroomWindowController.h"
 
 @implementation AppDelegate {
-    NSWindowController *_windowController;
+    DotroomWindowController *_windowController;
 }
 
 - (void)applicationDidFinishLaunching:(NSNotification *)notification {
-    NSWindowStyleMask style = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable |
-                              NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable;
-    NSWindow *window = [[NSWindow alloc] initWithContentRect:NSMakeRect(0, 0, 940, 590)
-                                                   styleMask:style
-                                                     backing:NSBackingStoreBuffered
-                                                       defer:NO];
-    window.title = @"Dotroom";
-    window.contentMinSize = NSMakeSize(650, 390);
-    [window center];
-
+    _windowController = [[DotroomWindowController alloc] init];
     [self installMenu];
-    _windowController = [[NSWindowController alloc] initWithWindow:window];
     [_windowController showWindow:nil];
     if (@available(macOS 14.0, *)) {
         [NSApp activate];
@@ -45,6 +36,10 @@
 
     NSMenuItem *fileItem = [[NSMenuItem alloc] init];
     fileItem.submenu = [[NSMenu alloc] initWithTitle:@"File"];
+    NSMenuItem *openItem = [fileItem.submenu addItemWithTitle:@"Open Image…"
+                                                     action:@selector(openImage:)
+                                              keyEquivalent:@"o"];
+    openItem.target = _windowController;
     [fileItem.submenu addItemWithTitle:@"Close Window" action:@selector(performClose:) keyEquivalent:@"w"];
     [menu addItem:fileItem];
     NSApp.mainMenu = menu;

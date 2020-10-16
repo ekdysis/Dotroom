@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		313909B7A559A371298C40D5 /* DotroomWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 929D664D259F98C6CD05137F /* DotroomWindowController.m */; };
+		62C722EF38AEE404FEA7FC58 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6EC544F95BB525147606DBB6 /* UniformTypeIdentifiers.framework */; };
 		9DD5DC3CB48235773B071422 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = AFF2F0A7D232F606E2D8C903 /* main.m */; };
 		A535F8FECC6BBCCC6B5FC9E4 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 52086E7109DEA82F34196B25 /* AppDelegate.m */; };
 		B9451DABC4A8120A899F3946 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 82BA7AB7736E82A77D734714 /* AppKit.framework */; };
@@ -14,9 +16,12 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		4F36E6344992BADB10EC1FD4 /* DotroomWindowController.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = DotroomWindowController.h; sourceTree = "<group>"; };
 		52086E7109DEA82F34196B25 /* AppDelegate.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		6EC544F95BB525147606DBB6 /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
 		82BA7AB7736E82A77D734714 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
 		896FC3539269A49C7CAAC1EA /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		929D664D259F98C6CD05137F /* DotroomWindowController.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = DotroomWindowController.m; sourceTree = "<group>"; };
 		AFF2F0A7D232F606E2D8C903 /* main.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		C7D43925E67FF26707E4F8D0 /* Dotroom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dotroom.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FC35BCC3DB234873A61A1DF0 /* AppDelegate.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
@@ -29,6 +34,7 @@
 			files = (
 				CA7CE7330ECD453EBDF2611A /* Cocoa.framework in Frameworks */,
 				B9451DABC4A8120A899F3946 /* AppKit.framework in Frameworks */,
+				62C722EF38AEE404FEA7FC58 /* UniformTypeIdentifiers.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -66,6 +72,7 @@
 			children = (
 				896FC3539269A49C7CAAC1EA /* Cocoa.framework */,
 				82BA7AB7736E82A77D734714 /* AppKit.framework */,
+				6EC544F95BB525147606DBB6 /* UniformTypeIdentifiers.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -75,6 +82,8 @@
 			children = (
 				FC35BCC3DB234873A61A1DF0 /* AppDelegate.h */,
 				52086E7109DEA82F34196B25 /* AppDelegate.m */,
+				4F36E6344992BADB10EC1FD4 /* DotroomWindowController.h */,
+				929D664D259F98C6CD05137F /* DotroomWindowController.m */,
 				AFF2F0A7D232F606E2D8C903 /* main.m */,
 			);
 			name = App;
@@ -145,6 +154,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A535F8FECC6BBCCC6B5FC9E4 /* AppDelegate.m in Sources */,
+				313909B7A559A371298C40D5 /* DotroomWindowController.m in Sources */,
 				9DD5DC3CB48235773B071422 /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
