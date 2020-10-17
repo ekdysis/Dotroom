@@ -7,23 +7,45 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		02F083BA14BBEDD6EFCD804A /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D1C1152B231BBABACAD04481 /* MetalKit.framework */; };
+		03E3D053C15C53A6B21504A1 /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1DDE40E322017E9529E0FA3 /* ImageIO.framework */; };
+		0FB04FB3182398361132B13F /* DotroomShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = E92D401B2F2AB8A6527FC16B /* DotroomShaders.metal */; };
+		263A478A72A32F017FF49D32 /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D1C1152B231BBABACAD04481 /* MetalKit.framework */; };
 		313909B7A559A371298C40D5 /* DotroomWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 929D664D259F98C6CD05137F /* DotroomWindowController.m */; };
+		40C03CF6F8B557019A5A6C40 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3F540A003ECEA9E94D3B2449 /* Metal.framework */; };
 		62C722EF38AEE404FEA7FC58 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6EC544F95BB525147606DBB6 /* UniformTypeIdentifiers.framework */; };
+		83B4B0032171824B2E5E3900 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 896FC3539269A49C7CAAC1EA /* Cocoa.framework */; };
 		9DD5DC3CB48235773B071422 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = AFF2F0A7D232F606E2D8C903 /* main.m */; };
 		A535F8FECC6BBCCC6B5FC9E4 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 52086E7109DEA82F34196B25 /* AppDelegate.m */; };
 		B9451DABC4A8120A899F3946 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 82BA7AB7736E82A77D734714 /* AppKit.framework */; };
+		C289E9BE310926F9F2B0ED48 /* DotroomRendererTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 184CA9BC135D355F76B455A5 /* DotroomRendererTests.m */; };
+		C730C97B083EA783405A91DB /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1DDE40E322017E9529E0FA3 /* ImageIO.framework */; };
 		CA7CE7330ECD453EBDF2611A /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 896FC3539269A49C7CAAC1EA /* Cocoa.framework */; };
+		CB4E0F0E4F87EB706838D39A /* DotroomRenderer.m in Sources */ = {isa = PBXBuildFile; fileRef = 1131EDE6E8B03F327CBF69E5 /* DotroomRenderer.m */; };
+		DB38445C25B9DEC74E623859 /* DotroomShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = E92D401B2F2AB8A6527FC16B /* DotroomShaders.metal */; };
+		DBEDC94559DE313EF7B2B2E1 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 82BA7AB7736E82A77D734714 /* AppKit.framework */; };
+		EAAD1B034A691B7A80E67C7D /* DotroomRenderer.m in Sources */ = {isa = PBXBuildFile; fileRef = 1131EDE6E8B03F327CBF69E5 /* DotroomRenderer.m */; };
+		F5870D2269686C5632E3CA7A /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3F540A003ECEA9E94D3B2449 /* Metal.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		1131EDE6E8B03F327CBF69E5 /* DotroomRenderer.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = DotroomRenderer.m; sourceTree = "<group>"; };
+		184CA9BC135D355F76B455A5 /* DotroomRendererTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = DotroomRendererTests.m; sourceTree = "<group>"; };
+		3F540A003ECEA9E94D3B2449 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
 		4F36E6344992BADB10EC1FD4 /* DotroomWindowController.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = DotroomWindowController.h; sourceTree = "<group>"; };
 		52086E7109DEA82F34196B25 /* AppDelegate.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		5E3D0AC38DC16194869CE799 /* DotroomTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DotroomTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6EC544F95BB525147606DBB6 /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
 		82BA7AB7736E82A77D734714 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
 		896FC3539269A49C7CAAC1EA /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
 		929D664D259F98C6CD05137F /* DotroomWindowController.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = DotroomWindowController.m; sourceTree = "<group>"; };
+		9B86CCFA8BED82344693B922 /* DotroomShaderUniforms.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = DotroomShaderUniforms.h; sourceTree = "<group>"; };
 		AFF2F0A7D232F606E2D8C903 /* main.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		C7D43925E67FF26707E4F8D0 /* Dotroom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dotroom.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D1C1152B231BBABACAD04481 /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
+		E0EE0BCF7802F8853FF47B18 /* DotroomRenderer.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = DotroomRenderer.h; sourceTree = "<group>"; };
+		E92D401B2F2AB8A6527FC16B /* DotroomShaders.metal */ = {isa = PBXFileReference; includeInIndex = 1; path = DotroomShaders.metal; sourceTree = "<group>"; };
+		F1DDE40E322017E9529E0FA3 /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
 		FC35BCC3DB234873A61A1DF0 /* AppDelegate.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -34,7 +56,22 @@
 			files = (
 				CA7CE7330ECD453EBDF2611A /* Cocoa.framework in Frameworks */,
 				B9451DABC4A8120A899F3946 /* AppKit.framework in Frameworks */,
+				C730C97B083EA783405A91DB /* ImageIO.framework in Frameworks */,
+				F5870D2269686C5632E3CA7A /* Metal.framework in Frameworks */,
+				263A478A72A32F017FF49D32 /* MetalKit.framework in Frameworks */,
 				62C722EF38AEE404FEA7FC58 /* UniformTypeIdentifiers.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F32574509FEC12DE6FC925EB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				83B4B0032171824B2E5E3900 /* Cocoa.framework in Frameworks */,
+				DBEDC94559DE313EF7B2B2E1 /* AppKit.framework in Frameworks */,
+				03E3D053C15C53A6B21504A1 /* ImageIO.framework in Frameworks */,
+				40C03CF6F8B557019A5A6C40 /* Metal.framework in Frameworks */,
+				02F083BA14BBEDD6EFCD804A /* MetalKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -45,15 +82,26 @@
 			isa = PBXGroup;
 			children = (
 				651FCA5792162315B1AD3EDE /* Dotroom */,
+				5E31159050D8B1FB3D84AD29 /* DotroomTests */,
 				62E354408ADC2F284710F774 /* Products */,
 				A9CF4DDE3AB2B58F0B4BDFBB /* Frameworks */,
 			);
+			sourceTree = "<group>";
+		};
+		5E31159050D8B1FB3D84AD29 /* DotroomTests */ = {
+			isa = PBXGroup;
+			children = (
+				184CA9BC135D355F76B455A5 /* DotroomRendererTests.m */,
+			);
+			name = DotroomTests;
+			path = DotroomTests;
 			sourceTree = "<group>";
 		};
 		62E354408ADC2F284710F774 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				C7D43925E67FF26707E4F8D0 /* Dotroom.app */,
+				5E3D0AC38DC16194869CE799 /* DotroomTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -62,6 +110,7 @@
 			isa = PBXGroup;
 			children = (
 				C919D7A0BF3AF33968C68748 /* App */,
+				CD951106D0919A2F9787A139 /* Rendering */,
 			);
 			name = Dotroom;
 			path = Dotroom;
@@ -72,6 +121,9 @@
 			children = (
 				896FC3539269A49C7CAAC1EA /* Cocoa.framework */,
 				82BA7AB7736E82A77D734714 /* AppKit.framework */,
+				F1DDE40E322017E9529E0FA3 /* ImageIO.framework */,
+				3F540A003ECEA9E94D3B2449 /* Metal.framework */,
+				D1C1152B231BBABACAD04481 /* MetalKit.framework */,
 				6EC544F95BB525147606DBB6 /* UniformTypeIdentifiers.framework */,
 			);
 			name = Frameworks;
@@ -88,6 +140,18 @@
 			);
 			name = App;
 			path = App;
+			sourceTree = "<group>";
+		};
+		CD951106D0919A2F9787A139 /* Rendering */ = {
+			isa = PBXGroup;
+			children = (
+				E0EE0BCF7802F8853FF47B18 /* DotroomRenderer.h */,
+				1131EDE6E8B03F327CBF69E5 /* DotroomRenderer.m */,
+				9B86CCFA8BED82344693B922 /* DotroomShaderUniforms.h */,
+				E92D401B2F2AB8A6527FC16B /* DotroomShaders.metal */,
+			);
+			name = Rendering;
+			path = Rendering;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -109,6 +173,23 @@
 			productName = Dotroom;
 			productReference = C7D43925E67FF26707E4F8D0 /* Dotroom.app */;
 			productType = "com.apple.product-type.application";
+		};
+		B0DE53618A627F587C0F68DC /* DotroomTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FB0CCD1CF225025E6C8FC343 /* Build configuration list for PBXNativeTarget "DotroomTests" */;
+			buildPhases = (
+				B84F90DA1135E1F79785E1BD /* Sources */,
+				F32574509FEC12DE6FC925EB /* Frameworks */,
+				2F5A97C36CED50C831D19F3F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DotroomTests;
+			productName = DotroomTests;
+			productReference = 5E3D0AC38DC16194869CE799 /* DotroomTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -134,12 +215,20 @@
 			projectRoot = "";
 			targets = (
 				49672256830C8AC4E0AE5256 /* Dotroom */,
+				B0DE53618A627F587C0F68DC /* DotroomTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		1E32CEF32828BD65D6829FB8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2F5A97C36CED50C831D19F3F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -156,12 +245,60 @@
 				A535F8FECC6BBCCC6B5FC9E4 /* AppDelegate.m in Sources */,
 				313909B7A559A371298C40D5 /* DotroomWindowController.m in Sources */,
 				9DD5DC3CB48235773B071422 /* main.m in Sources */,
+				EAAD1B034A691B7A80E67C7D /* DotroomRenderer.m in Sources */,
+				DB38445C25B9DEC74E623859 /* DotroomShaders.metal in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B84F90DA1135E1F79785E1BD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CB4E0F0E4F87EB706838D39A /* DotroomRenderer.m in Sources */,
+				0FB04FB3182398361132B13F /* DotroomShaders.metal in Sources */,
+				C289E9BE310926F9F2B0ED48 /* DotroomRendererTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
+		00E8BE171B23F0B3790FB16E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Dotroom/App",
+					"$(SRCROOT)/Dotroom/Rendering",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.alexandralifa.DotroomTests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		4E112DA2F1A6711B06A95BFB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Dotroom/App",
+					"$(SRCROOT)/Dotroom/Rendering",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.alexandralifa.DotroomTests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
 		5A10F44463BF0FB518F38DD0 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -226,6 +363,11 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Dotroom/App",
+					"$(SRCROOT)/Dotroom/Rendering",
+				);
 				INFOPLIST_KEY_CFBundleDisplayName = Dotroom;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.graphics-design";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
@@ -245,6 +387,11 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Dotroom/App",
+					"$(SRCROOT)/Dotroom/Rendering",
+				);
 				INFOPLIST_KEY_CFBundleDisplayName = Dotroom;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.graphics-design";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
@@ -334,6 +481,15 @@
 			buildConfigurations = (
 				A2647F576320490C07945A12 /* Debug */,
 				5A10F44463BF0FB518F38DD0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FB0CCD1CF225025E6C8FC343 /* Build configuration list for PBXNativeTarget "DotroomTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00E8BE171B23F0B3790FB16E /* Release */,
+				4E112DA2F1A6711B06A95BFB /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

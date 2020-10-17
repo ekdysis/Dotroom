@@ -36,7 +36,18 @@
             ReferencedContainer = "container:Dotroom.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
-      <Testables />
+      <Testables>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "B0DE53618A627F587C0F68DC"
+               BuildableName = "DotroomTests.xctest"
+               BlueprintName = "DotroomTests"
+               ReferencedContainer = "container:Dotroom.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+      </Testables>
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"

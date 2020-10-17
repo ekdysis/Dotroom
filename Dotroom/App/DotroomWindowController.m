@@ -6,15 +6,22 @@
 //
 
 #import "DotroomWindowController.h"
+#import "DotroomRenderer.h"
 
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
 @implementation DotroomWindowController {
-    NSImageView *_preview;
+    DotroomRenderer *_renderer;
+    MTKView *_preview;
     NSTextField *_filename;
 }
 
-- (instancetype)init {
+- (instancetype)initWithDevice:(id<MTLDevice>)device error:(NSError **)error {
+    DotroomRenderer *renderer = [[DotroomRenderer alloc] initWithDevice:device error:error];
+    if (!renderer) {
+        return nil;
+    }
+
     NSWindowStyleMask style = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable |
                               NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable;
     NSWindow *window = [[NSWindow alloc] initWithContentRect:NSMakeRect(0, 0, 940, 590)
@@ -26,14 +33,15 @@
         return nil;
     }
 
+    _renderer = renderer;
     window.title = @"Dotroom";
     window.contentMinSize = NSMakeSize(650, 390);
     [window center];
-    [self installContent];
+    [self installContentForDevice:device];
     return self;
 }
 
-- (void)installContent {
+- (void)installContentForDevice:(id<MTLDevice>)device {
     NSView *content = [[NSView alloc] init];
     self.window.contentView = content;
 
@@ -51,9 +59,17 @@
     separator.boxType = NSBoxSeparator;
     separator.translatesAutoresizingMaskIntoConstraints = NO;
 
-    _preview = [[NSImageView alloc] init];
-    _preview.imageScaling = NSImageScaleProportionallyUpOrDown;
+    _preview = [[MTKView alloc] initWithFrame:NSZeroRect device:device];
+    _preview.colorPixelFormat = MTLPixelFormatBGRA8Unorm_sRGB;
+    _preview.colorspace = NSColorSpace.sRGBColorSpace.CGColorSpace;
+    _preview.clearColor = MTLClearColorMake(0.022, 0.025, 0.032, 1.0);
+    _preview.paused = YES;
+    _preview.enableSetNeedsDisplay = YES;
+    _preview.delegate = _renderer;
     _preview.translatesAutoresizingMaskIntoConstraints = NO;
+    [_preview setAccessibilityElement:YES];
+    [_preview setAccessibilityRole:NSAccessibilityImageRole];
+    [_preview setAccessibilityLabel:@"Image preview"];
 
     [content addSubview:openButton];
     [content addSubview:_filename];
@@ -89,18 +105,18 @@
 }
 
 - (void)loadImageAtURL:(NSURL *)url {
-    NSImage *image = [[NSImage alloc] initWithContentsOfURL:url];
-    if (!image.isValid) {
+    NSError *error = nil;
+    if (![_renderer loadImageAtURL:url error:&error]) {
         NSAlert *alert = [[NSAlert alloc] init];
         alert.messageText = @"Couldn’t open the image";
-        alert.informativeText = @"Try a different PNG or JPEG.";
+        alert.informativeText = error.localizedDescription ?: @"Try a different PNG or JPEG.";
         [alert beginSheetModalForWindow:self.window completionHandler:nil];
         return;
     }
 
     _filename.stringValue = url.lastPathComponent;
     _filename.toolTip = url.lastPathComponent;
-    _preview.image = image;
+    _preview.needsDisplay = YES;
     [_preview setAccessibilityLabel:url.lastPathComponent];
 }
 

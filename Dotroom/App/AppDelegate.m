@@ -13,7 +13,21 @@
 }
 
 - (void)applicationDidFinishLaunching:(NSNotification *)notification {
-    _windowController = [[DotroomWindowController alloc] init];
+    id<MTLDevice> device = MTLCreateSystemDefaultDevice();
+    NSError *error = nil;
+    if (device) {
+        _windowController = [[DotroomWindowController alloc] initWithDevice:device error:&error];
+    }
+
+    if (!_windowController) {
+        NSAlert *alert = [[NSAlert alloc] init];
+        alert.messageText = @"Dotroom couldn’t start";
+        alert.informativeText = error.localizedDescription ?: @"This Mac couldn’t provide a Metal device.";
+        [alert runModal];
+        [NSApp terminate:nil];
+        return;
+    }
+
     [self installMenu];
     [_windowController showWindow:nil];
     if (@available(macOS 14.0, *)) {
