@@ -58,7 +58,15 @@
 
     XCTAssertTrue([renderer loadImageAtURL:png error:&error], @"%@", error);
     XCTAssertTrue(NSEqualSizes(renderer.imageSize, NSMakeSize(48, 32)));
-    [self checkRenderedColorsForRenderer:renderer device:device];
+    renderer.levelsPerChannel = 256;
+    NSData *pixels = [self renderedRowForRenderer:renderer device:device backingScale:1];
+    if (pixels) {
+        const unsigned char *bgra = pixels.bytes;
+        XCTAssertEqualWithAccuracy(bgra[0], 213, 1);
+        XCTAssertEqualWithAccuracy(bgra[1], 101, 1);
+        XCTAssertEqualWithAccuracy(bgra[2], 54, 1);
+        XCTAssertEqual(bgra[3], 255);
+    }
 
     XCTAssertTrue([renderer loadImageAtURL:jpeg error:&error], @"%@", error);
     XCTAssertTrue(NSEqualSizes(renderer.imageSize, NSMakeSize(24, 40)));
@@ -71,7 +79,60 @@
     XCTAssertTrue(NSEqualSizes(renderer.imageSize, NSMakeSize(24, 40)));
 }
 
-- (void)checkRenderedColorsForRenderer:(DotroomRenderer *)renderer device:(id<MTLDevice>)device {
+- (void)testDitheringRespondsToLevelsAndPatternScale {
+    id<MTLDevice> device = MTLCreateSystemDefaultDevice();
+    XCTSkipIf(device == nil, @"Dithering requires a Metal device.");
+
+    NSError *error = nil;
+    DotroomRenderer *renderer = [[DotroomRenderer alloc] initWithDevice:device error:&error];
+    XCTAssertNotNil(renderer, @"%@", error);
+    if (!renderer) {
+        return;
+    }
+
+    NSString *name = [NSUUID.UUID.UUIDString stringByAppendingPathExtension:@"png"];
+    NSURL *png = [NSFileManager.defaultManager.temporaryDirectory URLByAppendingPathComponent:name];
+    [self addTeardownBlock:^{
+        [NSFileManager.defaultManager removeItemAtURL:png error:nil];
+    }];
+    NSData *image = [self imageDataWithWidth:48 height:32 fileType:NSBitmapImageFileTypePNG];
+    XCTAssertTrue([image writeToURL:png atomically:YES]);
+    XCTAssertTrue([renderer loadImageAtURL:png error:&error], @"%@", error);
+
+    renderer.levelsPerChannel = 4;
+    renderer.patternScale = 1;
+    NSData *fine = [self renderedRowForRenderer:renderer device:device backingScale:1];
+    renderer.patternScale = 2;
+    NSData *coarse = [self renderedRowForRenderer:renderer device:device backingScale:1];
+    renderer.patternScale = 1;
+    NSData *retina = [self renderedRowForRenderer:renderer device:device backingScale:2];
+    renderer.levelsPerChannel = 2;
+    NSData *binary = [self renderedRowForRenderer:renderer device:device backingScale:1];
+    if (!fine || !coarse || !retina || !binary) {
+        return;
+    }
+
+    const unsigned char *bgra = fine.bytes;
+    XCTAssertEqualWithAccuracy(bgra[0], 170, 1);
+    XCTAssertEqualWithAccuracy(bgra[1], 85, 1);
+    XCTAssertEqualWithAccuracy(bgra[2], 0, 1);
+    XCTAssertEqual(bgra[3], 255);
+
+    /* The next two mid-gray pixels fall in neighboring cells at unit scale. */
+    const unsigned char *largeCells = coarse.bytes;
+    const unsigned char *twoLevels = binary.bytes;
+    XCTAssertEqualWithAccuracy(bgra[4], 170, 1);
+    XCTAssertEqualWithAccuracy(bgra[8], 85, 1);
+    XCTAssertEqualWithAccuracy(largeCells[4], 85, 1);
+    XCTAssertEqualWithAccuracy(largeCells[8], 170, 1);
+    XCTAssertEqualObjects(coarse, retina);
+    XCTAssertEqual(twoLevels[4], 255);
+    XCTAssertEqual(twoLevels[8], 0);
+}
+
+- (NSData *)renderedRowForRenderer:(DotroomRenderer *)renderer
+                            device:(id<MTLDevice>)device
+                      backingScale:(CGFloat)scale {
     MTLTextureDescriptor *output = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatBGRA8Unorm_sRGB
                                                                                      width:48
                                                                                     height:32
@@ -81,20 +142,20 @@
     pass.colorAttachments[0].texture = [device newTextureWithDescriptor:output];
     pass.colorAttachments[0].storeAction = MTLStoreActionStore;
 
-    id<MTLCommandBuffer> commands = [renderer commandBufferForRenderPass:pass];
+    id<MTLCommandBuffer> commands = [renderer commandBufferForRenderPass:pass backingScale:scale];
     XCTAssertNotNil(commands);
     if (!commands) {
-        return;
+        return nil;
     }
 
-    id<MTLBuffer> pixel = [device newBufferWithLength:256 options:MTLResourceStorageModeShared];
+    id<MTLBuffer> row = [device newBufferWithLength:256 options:MTLResourceStorageModeShared];
     id<MTLBlitCommandEncoder> blit = [commands blitCommandEncoder];
     [blit copyFromTexture:pass.colorAttachments[0].texture
               sourceSlice:0
               sourceLevel:0
              sourceOrigin:MTLOriginMake(0, 0, 0)
-               sourceSize:MTLSizeMake(1, 1, 1)
-                 toBuffer:pixel
+               sourceSize:MTLSizeMake(output.width, 1, 1)
+                 toBuffer:row
         destinationOffset:0
    destinationBytesPerRow:256
  destinationBytesPerImage:256];
@@ -103,11 +164,7 @@
     [commands waitUntilCompleted];
     XCTAssertNil(commands.error);
 
-    const unsigned char *bgra = pixel.contents;
-    XCTAssertEqualWithAccuracy(bgra[0], 213, 1);
-    XCTAssertEqualWithAccuracy(bgra[1], 101, 1);
-    XCTAssertEqualWithAccuracy(bgra[2], 54, 1);
-    XCTAssertEqual(bgra[3], 255);
+    return [NSData dataWithBytes:row.contents length:output.width * 4];
 }
 
 - (NSData *)imageDataWithWidth:(NSInteger)width height:(NSInteger)height fileType:(NSBitmapImageFileType)type {

@@ -10,6 +10,7 @@
 		02F083BA14BBEDD6EFCD804A /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D1C1152B231BBABACAD04481 /* MetalKit.framework */; };
 		03E3D053C15C53A6B21504A1 /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F1DDE40E322017E9529E0FA3 /* ImageIO.framework */; };
 		0FB04FB3182398361132B13F /* DotroomShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = E92D401B2F2AB8A6527FC16B /* DotroomShaders.metal */; };
+		1A339BBA3454B738D60F55C1 /* DotroomPreviewView.m in Sources */ = {isa = PBXBuildFile; fileRef = 48765055160F8BD84B90F301 /* DotroomPreviewView.m */; };
 		263A478A72A32F017FF49D32 /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D1C1152B231BBABACAD04481 /* MetalKit.framework */; };
 		313909B7A559A371298C40D5 /* DotroomWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 929D664D259F98C6CD05137F /* DotroomWindowController.m */; };
 		40C03CF6F8B557019A5A6C40 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3F540A003ECEA9E94D3B2449 /* Metal.framework */; };
@@ -29,9 +30,11 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0F4A9BA9875180B5B11BBE82 /* DotroomPreviewView.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = DotroomPreviewView.h; sourceTree = "<group>"; };
 		1131EDE6E8B03F327CBF69E5 /* DotroomRenderer.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = DotroomRenderer.m; sourceTree = "<group>"; };
 		184CA9BC135D355F76B455A5 /* DotroomRendererTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = DotroomRendererTests.m; sourceTree = "<group>"; };
 		3F540A003ECEA9E94D3B2449 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
+		48765055160F8BD84B90F301 /* DotroomPreviewView.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = DotroomPreviewView.m; sourceTree = "<group>"; };
 		4F36E6344992BADB10EC1FD4 /* DotroomWindowController.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = DotroomWindowController.h; sourceTree = "<group>"; };
 		52086E7109DEA82F34196B25 /* AppDelegate.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
 		5E3D0AC38DC16194869CE799 /* DotroomTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DotroomTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -78,6 +81,16 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		16EFB12FB98A1C5C6A7EEB24 /* Preview */ = {
+			isa = PBXGroup;
+			children = (
+				0F4A9BA9875180B5B11BBE82 /* DotroomPreviewView.h */,
+				48765055160F8BD84B90F301 /* DotroomPreviewView.m */,
+			);
+			name = Preview;
+			path = Preview;
+			sourceTree = "<group>";
+		};
 		33C88131AA7F126D9CD3F7D8 = {
 			isa = PBXGroup;
 			children = (
@@ -110,6 +123,7 @@
 			isa = PBXGroup;
 			children = (
 				C919D7A0BF3AF33968C68748 /* App */,
+				16EFB12FB98A1C5C6A7EEB24 /* Preview */,
 				CD951106D0919A2F9787A139 /* Rendering */,
 			);
 			name = Dotroom;
@@ -245,6 +259,7 @@
 				A535F8FECC6BBCCC6B5FC9E4 /* AppDelegate.m in Sources */,
 				313909B7A559A371298C40D5 /* DotroomWindowController.m in Sources */,
 				9DD5DC3CB48235773B071422 /* main.m in Sources */,
+				1A339BBA3454B738D60F55C1 /* DotroomPreviewView.m in Sources */,
 				EAAD1B034A691B7A80E67C7D /* DotroomRenderer.m in Sources */,
 				DB38445C25B9DEC74E623859 /* DotroomShaders.metal in Sources */,
 			);
@@ -272,6 +287,7 @@
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Dotroom/App",
+					"$(SRCROOT)/Dotroom/Preview",
 					"$(SRCROOT)/Dotroom/Rendering",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
@@ -290,6 +306,7 @@
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Dotroom/App",
+					"$(SRCROOT)/Dotroom/Preview",
 					"$(SRCROOT)/Dotroom/Rendering",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
@@ -366,6 +383,7 @@
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Dotroom/App",
+					"$(SRCROOT)/Dotroom/Preview",
 					"$(SRCROOT)/Dotroom/Rendering",
 				);
 				INFOPLIST_KEY_CFBundleDisplayName = Dotroom;
@@ -390,6 +408,7 @@
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Dotroom/App",
+					"$(SRCROOT)/Dotroom/Preview",
 					"$(SRCROOT)/Dotroom/Rendering",
 				);
 				INFOPLIST_KEY_CFBundleDisplayName = Dotroom;

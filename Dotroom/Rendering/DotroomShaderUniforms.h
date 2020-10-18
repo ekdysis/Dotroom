@@ -13,6 +13,9 @@ typedef struct {
     float imageY;
     float imageWidth;
     float imageHeight;
+    float levels;
+    float patternScale;
+    float backingScale;
 } DotroomShaderUniforms;
 
 #endif

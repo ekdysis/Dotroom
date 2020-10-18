@@ -10,6 +10,13 @@
 
 using namespace metal;
 
+constant float BayerMatrix[16] = {
+    0.0,  8.0,  2.0, 10.0,
+   12.0,  4.0, 14.0,  6.0,
+    3.0, 11.0,  1.0,  9.0,
+   15.0,  7.0, 13.0,  5.0
+};
+
 vertex float4 dotroomVertex(uint index [[vertex_id]]) {
     const float2 corners[3] = {float2(-1.0, -1.0), float2(3.0, -1.0), float2(-1.0, 3.0)};
     return float4(corners[index], 0.0, 1.0);
@@ -28,5 +35,16 @@ fragment float4 dotroomFragment(float4 position [[position]],
     const float2 uv = relative / imageSize;
     const float4 sample = image.sample(imageSampler, uv);
     const float3 background = float3(0.022, 0.025, 0.032);
-    return float4(mix(background, sample.rgb, sample.a), 1.0);
+    float3 color = mix(background, sample.rgb, sample.a);
+
+    const float cellSize = uniforms.patternScale * uniforms.backingScale;
+    const uint2 cell = uint2(relative / cellSize) % 4u;
+    const float threshold = (BayerMatrix[cell.y * 4u + cell.x] + 0.5) / 16.0;
+    const float steps = uniforms.levels - 1.0;
+    const float3 displayColor = select(12.92 * color, 1.055 * pow(color, float3(1.0 / 2.4)) - 0.055,
+                                       color > 0.0031308);
+    const float3 quantized = floor(saturate(displayColor) * steps + threshold) / steps;
+    color = select(quantized / 12.92, pow((quantized + 0.055) / 1.055, float3(2.4)),
+                   quantized > 0.04045);
+    return float4(color, 1.0);
 }

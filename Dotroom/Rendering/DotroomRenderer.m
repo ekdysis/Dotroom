@@ -51,6 +51,8 @@ static const NSUInteger DotroomMaximumImageDimension = 4096;
         return nil;
     }
 
+    _levelsPerChannel = 4;
+    _patternScale = 2;
     _textureLoader = [[MTKTextureLoader alloc] initWithDevice:device];
     return self;
 }
@@ -148,12 +150,14 @@ static const NSUInteger DotroomMaximumImageDimension = 4096;
         return;
     }
 
-    id<MTLCommandBuffer> commandBuffer = [self commandBufferForRenderPass:pass];
+    CGFloat scale = view.drawableSize.width / MAX(NSWidth(view.bounds), 1.0);
+    id<MTLCommandBuffer> commandBuffer = [self commandBufferForRenderPass:pass backingScale:scale];
     [commandBuffer presentDrawable:drawable];
     [commandBuffer commit];
 }
 
-- (id<MTLCommandBuffer>)commandBufferForRenderPass:(MTLRenderPassDescriptor *)pass {
+- (id<MTLCommandBuffer>)commandBufferForRenderPass:(MTLRenderPassDescriptor *)pass
+                                      backingScale:(CGFloat)scale {
     id<MTLTexture> target = pass.colorAttachments[0].texture;
     if (!target) {
         return nil;
@@ -173,7 +177,10 @@ static const NSUInteger DotroomMaximumImageDimension = 4096;
             .imageX = NSMinX(rect),
             .imageY = NSMinY(rect),
             .imageWidth = NSWidth(rect),
-            .imageHeight = NSHeight(rect)
+            .imageHeight = NSHeight(rect),
+            .levels = MAX(self.levelsPerChannel, 2),
+            .patternScale = MAX(self.patternScale, 1),
+            .backingScale = MAX(scale, 1.0)
         };
         [encoder setRenderPipelineState:_pipeline];
         [encoder setFragmentTexture:_imageTexture atIndex:0];

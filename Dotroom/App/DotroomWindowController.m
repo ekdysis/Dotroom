@@ -6,14 +6,19 @@
 //
 
 #import "DotroomWindowController.h"
+#import "DotroomPreviewView.h"
 #import "DotroomRenderer.h"
 
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
 @implementation DotroomWindowController {
     DotroomRenderer *_renderer;
-    MTKView *_preview;
+    DotroomPreviewView *_preview;
     NSTextField *_filename;
+    NSSlider *_levels;
+    NSSlider *_scale;
+    NSTextField *_levelsValue;
+    NSTextField *_scaleValue;
 }
 
 - (instancetype)initWithDevice:(id<MTLDevice>)device error:(NSError **)error {
@@ -59,22 +64,20 @@
     separator.boxType = NSBoxSeparator;
     separator.translatesAutoresizingMaskIntoConstraints = NO;
 
-    _preview = [[MTKView alloc] initWithFrame:NSZeroRect device:device];
-    _preview.colorPixelFormat = MTLPixelFormatBGRA8Unorm_sRGB;
-    _preview.colorspace = NSColorSpace.sRGBColorSpace.CGColorSpace;
-    _preview.clearColor = MTLClearColorMake(0.022, 0.025, 0.032, 1.0);
-    _preview.paused = YES;
-    _preview.enableSetNeedsDisplay = YES;
-    _preview.delegate = _renderer;
+    _preview = [[DotroomPreviewView alloc] initWithDevice:device renderer:_renderer];
     _preview.translatesAutoresizingMaskIntoConstraints = NO;
-    [_preview setAccessibilityElement:YES];
-    [_preview setAccessibilityRole:NSAccessibilityImageRole];
-    [_preview setAccessibilityLabel:@"Image preview"];
+
+    NSVisualEffectView *sidebar = [[NSVisualEffectView alloc] init];
+    sidebar.material = NSVisualEffectMaterialSidebar;
+    sidebar.blendingMode = NSVisualEffectBlendingModeWithinWindow;
+    sidebar.translatesAutoresizingMaskIntoConstraints = NO;
+    [self installControlsInSidebar:sidebar];
 
     [content addSubview:openButton];
     [content addSubview:_filename];
     [content addSubview:separator];
     [content addSubview:_preview];
+    [content addSubview:sidebar];
     [NSLayoutConstraint activateConstraints:@[
         [openButton.leadingAnchor constraintEqualToAnchor:content.leadingAnchor constant:15],
         [openButton.topAnchor constraintEqualToAnchor:content.topAnchor constant:11],
@@ -87,8 +90,80 @@
         [_preview.topAnchor constraintEqualToAnchor:separator.bottomAnchor],
         [_preview.leadingAnchor constraintEqualToAnchor:content.leadingAnchor],
         [_preview.bottomAnchor constraintEqualToAnchor:content.bottomAnchor],
-        [_preview.trailingAnchor constraintEqualToAnchor:content.trailingAnchor]
+        [sidebar.topAnchor constraintEqualToAnchor:_preview.topAnchor],
+        [sidebar.bottomAnchor constraintEqualToAnchor:content.bottomAnchor],
+        [sidebar.leadingAnchor constraintEqualToAnchor:_preview.trailingAnchor],
+        [sidebar.trailingAnchor constraintEqualToAnchor:content.trailingAnchor],
+        [sidebar.widthAnchor constraintEqualToConstant:206]
     ]];
+}
+
+- (void)installControlsInSidebar:(NSView *)sidebar {
+    _levels = [NSSlider sliderWithValue:_renderer.levelsPerChannel
+                               minValue:2 maxValue:8 target:self action:@selector(controlsDidChange:)];
+    _levels.numberOfTickMarks = 7;
+    _levels.allowsTickMarkValuesOnly = YES;
+    _levels.enabled = NO;
+
+    _scale = [NSSlider sliderWithValue:_renderer.patternScale
+                              minValue:1 maxValue:8 target:self action:@selector(controlsDidChange:)];
+    _scale.numberOfTickMarks = 8;
+    _scale.allowsTickMarkValuesOnly = YES;
+    _scale.enabled = NO;
+
+    _levelsValue = [NSTextField labelWithString:@""];
+    _scaleValue = [NSTextField labelWithString:@""];
+    NSView *levelsControl = [self controlWithTitle:@"Levels per Channel" slider:_levels value:_levelsValue];
+    NSView *scaleControl = [self controlWithTitle:@"Pattern Scale" slider:_scale value:_scaleValue];
+
+    NSStackView *controls = [NSStackView stackViewWithViews:@[levelsControl, scaleControl]];
+    controls.orientation = NSUserInterfaceLayoutOrientationVertical;
+    controls.alignment = NSLayoutAttributeWidth;
+    controls.spacing = 23;
+    controls.translatesAutoresizingMaskIntoConstraints = NO;
+    [sidebar addSubview:controls];
+    [NSLayoutConstraint activateConstraints:@[
+        [controls.topAnchor constraintEqualToAnchor:sidebar.topAnchor constant:24],
+        [controls.leadingAnchor constraintEqualToAnchor:sidebar.leadingAnchor constant:17],
+        [controls.trailingAnchor constraintEqualToAnchor:sidebar.trailingAnchor constant:-17]
+    ]];
+    [self controlsDidChange:nil];
+}
+
+- (NSView *)controlWithTitle:(NSString *)title slider:(NSSlider *)slider value:(NSTextField *)value {
+    NSTextField *label = [NSTextField labelWithString:title];
+    label.font = [NSFont systemFontOfSize:[NSFont smallSystemFontSize] weight:NSFontWeightSemibold];
+    label.translatesAutoresizingMaskIntoConstraints = NO;
+    [slider setAccessibilityLabel:title];
+    slider.translatesAutoresizingMaskIntoConstraints = NO;
+    value.font = [NSFont monospacedDigitSystemFontOfSize:[NSFont smallSystemFontSize] weight:NSFontWeightRegular];
+    value.textColor = NSColor.secondaryLabelColor;
+    value.translatesAutoresizingMaskIntoConstraints = NO;
+
+    NSView *row = [[NSView alloc] init];
+    [row addSubview:label];
+    [row addSubview:value];
+    [row addSubview:slider];
+    [NSLayoutConstraint activateConstraints:@[
+        [label.topAnchor constraintEqualToAnchor:row.topAnchor],
+        [label.leadingAnchor constraintEqualToAnchor:row.leadingAnchor],
+        [value.centerYAnchor constraintEqualToAnchor:label.centerYAnchor],
+        [value.trailingAnchor constraintEqualToAnchor:row.trailingAnchor],
+        [label.trailingAnchor constraintLessThanOrEqualToAnchor:value.leadingAnchor constant:-8],
+        [slider.topAnchor constraintEqualToAnchor:label.bottomAnchor constant:7],
+        [slider.leadingAnchor constraintEqualToAnchor:row.leadingAnchor],
+        [slider.trailingAnchor constraintEqualToAnchor:row.trailingAnchor],
+        [slider.bottomAnchor constraintEqualToAnchor:row.bottomAnchor]
+    ]];
+    return row;
+}
+
+- (void)controlsDidChange:(id)sender {
+    _renderer.levelsPerChannel = _levels.integerValue;
+    _renderer.patternScale = _scale.integerValue;
+    _levelsValue.integerValue = _levels.integerValue;
+    _scaleValue.integerValue = _scale.integerValue;
+    _preview.needsDisplay = YES;
 }
 
 - (IBAction)openImage:(id)sender {
@@ -116,7 +191,9 @@
 
     _filename.stringValue = url.lastPathComponent;
     _filename.toolTip = url.lastPathComponent;
-    _preview.needsDisplay = YES;
+    _levels.enabled = YES;
+    _scale.enabled = YES;
+    [_preview imageDidChange];
     [_preview setAccessibilityLabel:url.lastPathComponent];
 }
 
