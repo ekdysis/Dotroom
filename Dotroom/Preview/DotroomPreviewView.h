@@ -13,6 +13,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface DotroomPreviewView : MTKView
 
+@property (nonatomic, copy, nullable) BOOL (^openImage)(NSURL *url);
+
 - (instancetype)initWithDevice:(id<MTLDevice>)device renderer:(DotroomRenderer *)renderer;
 - (void)imageDidChange;
 

@@ -66,6 +66,10 @@
 
     _preview = [[DotroomPreviewView alloc] initWithDevice:device renderer:_renderer];
     _preview.translatesAutoresizingMaskIntoConstraints = NO;
+    __weak typeof(self) weakSelf = self;
+    _preview.openImage = ^BOOL(NSURL *url) {
+        return [weakSelf loadImageAtURL:url];
+    };
 
     NSVisualEffectView *sidebar = [[NSVisualEffectView alloc] init];
     sidebar.material = NSVisualEffectMaterialSidebar;
@@ -179,14 +183,14 @@
     }];
 }
 
-- (void)loadImageAtURL:(NSURL *)url {
+- (BOOL)loadImageAtURL:(NSURL *)url {
     NSError *error = nil;
     if (![_renderer loadImageAtURL:url error:&error]) {
         NSAlert *alert = [[NSAlert alloc] init];
         alert.messageText = @"Couldn’t open the image";
         alert.informativeText = error.localizedDescription ?: @"Try a different PNG or JPEG.";
         [alert beginSheetModalForWindow:self.window completionHandler:nil];
-        return;
+        return NO;
     }
 
     _filename.stringValue = url.lastPathComponent;
@@ -194,7 +198,8 @@
     _levels.enabled = YES;
     _scale.enabled = YES;
     [_preview imageDidChange];
-    [_preview setAccessibilityLabel:url.lastPathComponent];
+    [self.window makeFirstResponder:_preview];
+    return YES;
 }
 
 @end

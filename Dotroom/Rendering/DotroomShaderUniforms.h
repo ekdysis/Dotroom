@@ -13,6 +13,7 @@ typedef struct {
     float imageY;
     float imageWidth;
     float imageHeight;
+    float divider;
     float levels;
     float patternScale;
     float backingScale;

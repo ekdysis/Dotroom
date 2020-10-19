@@ -58,7 +58,7 @@
 
     XCTAssertTrue([renderer loadImageAtURL:png error:&error], @"%@", error);
     XCTAssertTrue(NSEqualSizes(renderer.imageSize, NSMakeSize(48, 32)));
-    renderer.levelsPerChannel = 256;
+    renderer.divider = 1.0f;
     NSData *pixels = [self renderedRowForRenderer:renderer device:device backingScale:1];
     if (pixels) {
         const unsigned char *bgra = pixels.bytes;
@@ -83,22 +83,12 @@
     id<MTLDevice> device = MTLCreateSystemDefaultDevice();
     XCTSkipIf(device == nil, @"Dithering requires a Metal device.");
 
-    NSError *error = nil;
-    DotroomRenderer *renderer = [[DotroomRenderer alloc] initWithDevice:device error:&error];
-    XCTAssertNotNil(renderer, @"%@", error);
+    DotroomRenderer *renderer = [self rendererWithTestImageOnDevice:device];
     if (!renderer) {
         return;
     }
 
-    NSString *name = [NSUUID.UUID.UUIDString stringByAppendingPathExtension:@"png"];
-    NSURL *png = [NSFileManager.defaultManager.temporaryDirectory URLByAppendingPathComponent:name];
-    [self addTeardownBlock:^{
-        [NSFileManager.defaultManager removeItemAtURL:png error:nil];
-    }];
-    NSData *image = [self imageDataWithWidth:48 height:32 fileType:NSBitmapImageFileTypePNG];
-    XCTAssertTrue([image writeToURL:png atomically:YES]);
-    XCTAssertTrue([renderer loadImageAtURL:png error:&error], @"%@", error);
-
+    renderer.divider = 0.0f;
     renderer.levelsPerChannel = 4;
     renderer.patternScale = 1;
     NSData *fine = [self renderedRowForRenderer:renderer device:device backingScale:1];
@@ -128,6 +118,59 @@
     XCTAssertEqualObjects(coarse, retina);
     XCTAssertEqual(twoLevels[4], 255);
     XCTAssertEqual(twoLevels[8], 0);
+}
+
+- (void)testDividerShowsOriginalAndDitheredPixelsAndClampsAtEdges {
+    id<MTLDevice> device = MTLCreateSystemDefaultDevice();
+    XCTSkipIf(device == nil, @"Comparison requires a Metal device.");
+    DotroomRenderer *renderer = [self rendererWithTestImageOnDevice:device];
+    if (!renderer) {
+        return;
+    }
+
+    XCTAssertEqualWithAccuracy(renderer.divider, 0.5f, 0.001f);
+    renderer.patternScale = 1;
+    renderer.levelsPerChannel = 2;
+    NSData *split = [self renderedRowForRenderer:renderer device:device backingScale:1];
+    renderer.divider = -0.2f;
+    XCTAssertEqual(renderer.divider, 0.0f);
+    NSData *dithered = [self renderedRowForRenderer:renderer device:device backingScale:1];
+    renderer.divider = 1.2f;
+    XCTAssertEqual(renderer.divider, 1.0f);
+    NSData *original = [self renderedRowForRenderer:renderer device:device backingScale:1];
+    if (!split || !dithered || !original) {
+        return;
+    }
+
+    const unsigned char *comparison = split.bytes;
+    const unsigned char *before = original.bytes;
+    const unsigned char *after = dithered.bytes;
+    XCTAssertEqualWithAccuracy(comparison[4 * 8], 128, 1);
+    XCTAssertEqual(comparison[4 * 36], 0);
+    XCTAssertEqual(after[4 * 8], 0);
+    XCTAssertEqualWithAccuracy(before[4 * 36], 128, 1);
+    XCTAssertEqual(after[0], 0);
+    XCTAssertEqualWithAccuracy(before[4 * 47], 128, 1);
+}
+
+- (DotroomRenderer *)rendererWithTestImageOnDevice:(id<MTLDevice>)device {
+    NSError *error = nil;
+    DotroomRenderer *renderer = [[DotroomRenderer alloc] initWithDevice:device error:&error];
+    XCTAssertNotNil(renderer, @"%@", error);
+    if (!renderer) {
+        return nil;
+    }
+
+    NSString *name = [NSUUID.UUID.UUIDString stringByAppendingPathExtension:@"png"];
+    NSURL *png = [NSFileManager.defaultManager.temporaryDirectory URLByAppendingPathComponent:name];
+    [self addTeardownBlock:^{
+        [NSFileManager.defaultManager removeItemAtURL:png error:nil];
+    }];
+    NSData *image = [self imageDataWithWidth:48 height:32 fileType:NSBitmapImageFileTypePNG];
+    XCTAssertTrue([image writeToURL:png atomically:YES]);
+    XCTAssertTrue([renderer loadImageAtURL:png error:&error], @"%@", error);
+
+    return renderer;
 }
 
 - (NSData *)renderedRowForRenderer:(DotroomRenderer *)renderer

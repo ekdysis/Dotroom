@@ -12,6 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface DotroomRenderer : NSObject <MTKViewDelegate>
 
 @property (nonatomic, readonly) NSSize imageSize;
+@property (nonatomic) float divider;
 @property (nonatomic) NSUInteger levelsPerChannel;
 @property (nonatomic) NSUInteger patternScale;
 

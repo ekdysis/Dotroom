@@ -51,10 +51,15 @@ static const NSUInteger DotroomMaximumImageDimension = 4096;
         return nil;
     }
 
+    _divider = 0.5f;
     _levelsPerChannel = 4;
     _patternScale = 2;
     _textureLoader = [[MTKTextureLoader alloc] initWithDevice:device];
     return self;
+}
+
+- (void)setDivider:(float)divider {
+    _divider = fminf(1.0f, fmaxf(0.0f, divider));
 }
 
 - (NSSize)imageSize {
@@ -178,6 +183,7 @@ static const NSUInteger DotroomMaximumImageDimension = 4096;
             .imageY = NSMinY(rect),
             .imageWidth = NSWidth(rect),
             .imageHeight = NSHeight(rect),
+            .divider = self.divider,
             .levels = MAX(self.levelsPerChannel, 2),
             .patternScale = MAX(self.patternScale, 1),
             .backingScale = MAX(scale, 1.0)
